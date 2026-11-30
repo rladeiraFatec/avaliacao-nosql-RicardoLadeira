@@ -1,0 +1,105 @@
+# Requisições da avaliação — formato .http (IJHTTP / exportável do Cartero)
+# Uso: abra no Cartero ou em um cliente que suporte .http (VS Code REST Client, JetBrains).
+
+@baseUrl = http://localhost:3000
+@categoriaId = 6b0e03a32b0adab5d4e56bf1
+@produtoId = 6b0e03b4bee6b678896aaa75
+
+### 1. Health
+GET {{baseUrl}}/api/health
+
+### 2. Criar produto válido
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "nome": "Monitor 24",
+  "descricao": "Monitor Full HD",
+  "preco": 899.9,
+  "estoque": 10,
+  "ativo": true,
+  "categoriaId": "{{categoriaId}}",
+  "tags": ["monitor", "fullhd"]
+}
+
+### 3. Criar produto com preço negativo (400)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "nome": "Teste Negativo",
+  "preco": -10,
+  "estoque": 1,
+  "categoriaId": "{{categoriaId}}"
+}
+
+### 4. Criar produto com categoria inexistente (400)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "nome": "Teste Categoria",
+  "preco": 10,
+  "estoque": 1,
+  "categoriaId": "000000000000000000000000"
+}
+
+### 5. Consultar por ID
+GET {{baseUrl}}/api/products/{{produtoId}}
+
+### 6. ID inválido (400)
+GET {{baseUrl}}/api/products/abc123
+
+### 7. ID inexistente (404)
+GET {{baseUrl}}/api/products/000000000000000000000000
+
+### 8. Atualizar preço ($set) e estoque ($inc)
+PATCH {{baseUrl}}/api/products/{{produtoId}}
+Content-Type: application/json
+
+{
+  "preco": 950,
+  "estoqueDelta": -2,
+  "descricao": "Monitor atualizado"
+}
+
+### 9. Estoque insuficiente (400)
+PATCH {{baseUrl}}/api/products/{{produtoId}}
+Content-Type: application/json
+
+{
+  "estoqueDelta": -99
+}
+
+### 10. Desativar produto
+DELETE {{baseUrl}}/api/products/{{produtoId}}
+
+### 11. Filtro de igualdade
+GET {{baseUrl}}/api/products?ativo=true
+
+### 12. Comparação $lte
+GET {{baseUrl}}/api/products?estoqueMax=10
+
+### 13. Intervalo $gte/$lte
+GET {{baseUrl}}/api/products?precoMin=100&precoMax=500
+
+### 14. Regex segura
+GET {{baseUrl}}/api/products?termo=note
+
+### 15. Lógicos $and (padrão)
+GET {{baseUrl}}/api/products?ativo=true&precoMin=100
+
+### 16. Lógicos $or
+GET {{baseUrl}}/api/products?ativo=true&precoMin=100&modo=ou
+
+### 17. Existência $exists
+GET {{baseUrl}}/api/products?somenteComDescricao=true
+
+### 18. Paginação
+GET {{baseUrl}}/api/products?page=2&limit=5
+
+### 19. Limite máximo (limit=100 → 50)
+GET {{baseUrl}}/api/products?limit=100
+
+### 20. Relatório por categoria
+GET {{baseUrl}}/api/reports/stock-by-category

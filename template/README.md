@@ -19,3 +19,29 @@ Projeto-base Node.js + TypeScript + Express + Mongoose + MongoDB, organizado em 
 6. Aggregation de estoque por categoria.
 
 Consulte `docs/` para modelagem, endpoints, evidências e roteiro de segurança/backup. Nunca versione o arquivo .env nem use o seed em banco com dados reais.
+
+## Implementação entregue
+
+Todos os TODOs foram concluídos:
+
+- `src/utils/pagination.ts`: `page`/`limit` (padrão 10, máximo **50**) e `skip`.
+- `src/utils/query-builders.ts`: filtros por allowlist (`ativo`, `estoqueMax`, `precoMin`,
+  `precoMax`, `termo`, `somenteComDescricao`, `modo`), regex escapada e `$and`/`$or`.
+- `src/models/product.model.ts`: validações (preço/estoque ≥ 0, estoque inteiro, `trim`) e
+  índices `{categoriaId, ativo}` e `{ativo, preco}`.
+- `src/services/product.service.ts`: CRUD, `$set`/`$inc`, desativação lógica, paginação e
+  aggregation por categoria.
+
+### MongoDB local (sem Docker, sem sudo)
+
+```bash
+bash scripts/mongo-start.sh   # mongod em ~/.local/share/mongodb-p2 (fora do repositório)
+bash scripts/mongo-stop.sh
+```
+
+### Testes e evidências
+
+- `docs/EVIDENCIAS.md`: endpoints, filtros, aggregation, explain e backup/restauração.
+- `cartero/collection.postman.json`: coleção Postman v2.1 (importável no Cartero com `Ctrl+O`).
+- `cartero/requests.http`: as mesmas requisições em formato `.http`.
+- `scripts/backup.sh` e `scripts/restore.sh`: dump e restauração no banco de teste.

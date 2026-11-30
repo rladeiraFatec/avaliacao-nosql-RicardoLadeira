@@ -1,0 +1,296 @@
+{
+  "info": {
+    "name": "Avaliacao NoSQL - RicardoLadeira",
+    "description": "Colecao de testes da P2 (MongoDB + Mongoose). Importavel no Cartero (Ctrl+O) e no Postman. Ajuste as variaveis baseUrl, categoriaId e produtoId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "categoriaId", "value": "6b0e03a32b0adab5d4e56bf1" },
+    { "key": "produtoId", "value": "6b0e03b4bee6b678896aaa75" }
+  ],
+  "item": [
+    {
+      "name": "1. Health",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Produtos (CRUD)",
+      "item": [
+        {
+          "name": "POST /api/products (produto valido)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Monitor 24\",\n  \"descricao\": \"Monitor Full HD\",\n  \"preco\": 899.9,\n  \"estoque\": 10,\n  \"ativo\": true,\n  \"categoriaId\": \"{{categoriaId}}\",\n  \"tags\": [\"monitor\", \"fullhd\"]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+          }
+        },
+        {
+          "name": "POST /api/products (preco negativo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teste Negativo\",\n  \"preco\": -10,\n  \"estoque\": 1,\n  \"categoriaId\": \"{{categoriaId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+          }
+        },
+        {
+          "name": "POST /api/products (categoria inexistente)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teste Categoria\",\n  \"preco\": 10,\n  \"estoque\": 1,\n  \"categoriaId\": \"000000000000000000000000\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+          }
+        },
+        {
+          "name": "GET /api/products/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{produtoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{produtoId}}"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/products/:id (id invalido)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products/abc123", "host": ["{{baseUrl}}"], "path": ["api", "products", "abc123"] }
+          }
+        },
+        {
+          "name": "GET /api/products/:id (inexistente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/000000000000000000000000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "000000000000000000000000"]
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/products/:id ($set + $inc)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preco\": 950,\n  \"estoqueDelta\": -2,\n  \"descricao\": \"Monitor atualizado\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{produtoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{produtoId}}"]
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/products/:id (estoque insuficiente)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estoqueDelta\": -99\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{produtoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{produtoId}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/products/:id (desativa)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{produtoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{produtoId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Filtros e operadores",
+      "item": [
+        {
+          "name": "Igualdade - ativo=true",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products?ativo=true", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+          }
+        },
+        {
+          "name": "Comparacao - estoqueMax=10 ($lte)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products?estoqueMax=10", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+          }
+        },
+        {
+          "name": "Intervalo - precoMin=100&precoMax=500",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?precoMin=100&precoMax=500",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                { "key": "precoMin", "value": "100" },
+                { "key": "precoMax", "value": "500" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Regex - termo=note",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?termo=note",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [{ "key": "termo", "value": "note" }]
+            }
+          }
+        },
+        {
+          "name": "Logicos $and - ativo=true&precoMin=100",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?ativo=true&precoMin=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                { "key": "ativo", "value": "true" },
+                { "key": "precoMin", "value": "100" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logicos $or - ativo=true&precoMin=100&modo=ou",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?ativo=true&precoMin=100&modo=ou",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                { "key": "ativo", "value": "true" },
+                { "key": "precoMin", "value": "100" },
+                { "key": "modo", "value": "ou" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Existencia - somenteComDescricao=true ($exists)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?somenteComDescricao=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [{ "key": "somenteComDescricao", "value": "true" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Paginacao",
+      "item": [
+        {
+          "name": "page=2&limit=5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?page=2&limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                { "key": "page", "value": "2" },
+                { "key": "limit", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "limit=100 (deve limitar a 50)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?limit=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [{ "key": "limit", "value": "100" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Relatorio (aggregation)",
+      "item": [
+        {
+          "name": "GET /api/reports/stock-by-category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/stock-by-category",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "stock-by-category"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
