@@ -6,8 +6,8 @@
   },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:3000" },
-    { "key": "categoriaId", "value": "6b0e03a32b0adab5d4e56bf1" },
-    { "key": "produtoId", "value": "6b0e03b4bee6b678896aaa75" }
+    { "key": "categoriaId", "value": "6b0e0c467faf25fb1b539fe3" },
+    { "key": "produtoId", "value": "6b0e0c467faf25fb1b539ff4" }
   ],
   "item": [
     {

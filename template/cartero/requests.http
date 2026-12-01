@@ -2,8 +2,8 @@
 # Uso: abra no Cartero ou em um cliente que suporte .http (VS Code REST Client, JetBrains).
 
 @baseUrl = http://localhost:3000
-@categoriaId = 6b0e03a32b0adab5d4e56bf1
-@produtoId = 6b0e03b4bee6b678896aaa75
+@categoriaId = 6b0e0c467faf25fb1b539fe3
+@produtoId = 6b0e0c467faf25fb1b539ff4
 
 ### 1. Health
 GET {{baseUrl}}/api/health
